@@ -24,17 +24,6 @@ const AI = (() => {
         { model, instructions: system, input: text, max_output_tokens: MAX_TOKENS, store: false }],
       read: d => [(d.output || []).filter(o => o.type === 'message').flatMap(o => o.content || []).map(c => c.text || c.refusal || '').join(''), d.status === 'incomplete'],
     },
-    gemini: {
-      name: '제미나이', model: 'gemini-3.8-flash', keyUrl: 'https://aistudio.google.com/apikey',
-      headers: key => ({ 'x-goog-api-key': key }),
-      testUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
-      request: (model, system, text) => [`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-        { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: { maxOutputTokens: MAX_TOKENS } }],
-      read(d) {
-        const c = (d.candidates || [])[0] || {};
-        return [((c.content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join(''), c.finishReason === 'MAX_TOKENS'];
-      },
-    },
     muse: {
       name: '뮤즈', model: 'muse-spark-1.3', keyUrl: '',
       headers: key => ({ authorization: 'Bearer ' + key }),

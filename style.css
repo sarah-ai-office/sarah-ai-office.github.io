@@ -84,4 +84,4 @@ fieldset a { color:var(--teal); font-size:14px; }
 .hand { border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-top:8px; }
 .hand .btn { margin:8px 0; }
 .msg { margin-top:12px; padding:12px; border-radius:12px; background:#fbe6e3; color:#7c211a; }
-@media (min-width:900px) { .members { grid-template-columns:repeat(8,minmax(0,1fr)); } }
+@media (min-width:900px) { .members { grid-template-columns:repeat(7,minmax(0,1fr)); } }

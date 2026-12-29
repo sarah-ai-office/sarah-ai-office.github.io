@@ -20,11 +20,13 @@ const stamp = () => new Date().toLocaleString('ko-KR', { month: 'numeric', day: 
 const members = [
   { id: 'claude', name: 'Claude', job: '구성과 최종 정리', ask: '전체 구성이 탄탄하고 자연스럽게 읽히는 안을 써 주세요.' },
   { id: 'openai', name: '챗GPT', job: '새로운 아이디어', ask: '뻔하지 않은 새로운 시각의 안을 써 주세요.' },
-  { id: 'gemini', name: '제미나이', job: '정보와 빠진 점', ask: '보는 사람이 궁금해할 정보가 빠지지 않은 안을 써 주세요.' },
   { id: 'muse', name: '뮤즈', job: '인스타 감각', ask: '인스타그램에서 저장하고 싶어지는 안을 써 주세요.' },
   { id: 'pickle', name: '피클', job: '예약·전화 확인', ask: '실제로 방문하는 사람에게 도움이 되는 안을 쓰고, 방문 전 확인할 점도 적어 주세요.' },
   { id: 'bird', name: '버드', job: '네이버 장소 정보', ask: '네이버에서 장소를 찾는 사람에게 와닿는 안을 쓰고, 확인한 정보는 출처도 적어 주세요.' },
 ];
+// 지금은 쓰지 않는 AI(제미나이 등)의 예전 기록과 키는 정리해요
+if (data.run && [...data.run.team, ...Object.keys(data.run.drafts)].some(id => !members.some(m => m.id === id))) data.run = null;
+for (const id of Object.keys(conn)) if (!AI.providers[id]) delete conn[id];
 const member = id => members.find(m => m.id === id);
 const staff = [{ id: 'sara', name: '사라', job: '대표' }, { id: 'secretary', name: '솜이', job: '비서' }];
 const working = new Set();
@@ -272,7 +274,9 @@ function drawSettings() {
       p.keyUrl ? el('a', { href: p.keyUrl, target: '_blank', rel: 'noopener noreferrer', textContent: p.name + ' 키 만드는 곳 열기' }) : el('p', { className: 'muted', textContent: '메타 개발자용 키가 필요해요. 한국에서 쓸 수 있는지는 확인하지 못했어요.' }),
       el('label', { htmlFor: key.id, textContent: 'API 키' }), key, el('label', { htmlFor: model.id, textContent: '모델 이름 (그대로 두어도 돼요)' }), model,
       el('div', { className: 'actions' }, test, out));
-  }));
+  }), ...members.filter(m => !AI.providers[m.id]).map(m => el('fieldset', {}, el('legend', { textContent: m.name }),
+    el('p', { textContent: '키 없이 바로 쓸 수 있어요.' }),
+    el('p', { className: 'muted', textContent: `협업실에서 ${m.name}에 체크하고 시작하면 부탁글이 나와요. 복사해서 ${m.name} 앱에 붙여넣고, 받은 답을 가져와 주세요.` }))));
   $('#settings-note').textContent = '';
 }
 $('#open-settings').onclick = () => { drawSettings(); $('#settings').showModal(); };

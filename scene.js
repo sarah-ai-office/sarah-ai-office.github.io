@@ -19,10 +19,6 @@ const Scene = (() => {
       + r(11, 0, 2, 4, INK) + r(10, 0, 4, 2, '#ffcf4d')
       + r(3, 4, 18, 14, INK) + r(4, 5, 16, 12, '#3fa287') + r(6, 8, 12, 8, '#d9f5ec') + r(1, 9, 2, 5, INK) + r(21, 9, 2, 5, INK)
       + r(6, 18, 12, 6, INK) + r(7, 18, 10, 5, '#2f7d68') + r(10, 19, 4, 2, '#ffcf4d') + eyes(INK) + mouth(INK);
-    if (id === 'gemini') return feet('#27459b')            // 파란 별
-      + r(10, 0, 4, 4, INK) + r(11, 1, 2, 4, '#6f9bff') + r(7, 4, 10, 3, INK) + r(8, 5, 8, 3, '#6f9bff')
-      + r(1, 8, 22, 8, INK) + r(2, 9, 20, 6, '#6f9bff') + r(4, 7, 16, 13, INK) + r(5, 8, 14, 11, '#6f9bff')
-      + r(7, 20, 10, 4, INK) + r(8, 19, 8, 4, '#4c74dd') + eyes(INK) + mouth(INK);
     if (id === 'muse') return feet('#6b3fa0')              // 보라 물방울
       + r(9, 1, 6, 4, INK) + r(10, 2, 4, 4, '#c79bf2') + r(5, 5, 14, 4, INK) + r(6, 6, 12, 4, '#c79bf2')
       + r(2, 8, 20, 15, INK) + r(3, 9, 18, 13, '#b57fe8') + r(5, 15, 3, 2, '#f7a8c9') + r(16, 15, 3, 2, '#f7a8c9') + eyes(INK) + mouth(INK);
@@ -69,13 +65,13 @@ const Scene = (() => {
     s += r(9, 14, 26, 44, '#7a4a2a') + r(12, 17, 20, 11, '#4d2d18') + r(12, 31, 20, 11, '#4d2d18') + r(12, 45, 20, 10, '#4d2d18');
     [['#c4553f', 13, 19], ['#3c948a', 17, 19], ['#ffcf4d', 21, 19], ['#6f9bff', 26, 19], ['#ffc9d6', 14, 33], ['#6f9bff', 20, 33], ['#c4553f', 25, 33]].forEach(([c, x, y]) => { s += r(x, y, 3, 9, c); });
     s += plant(290, 42);
-    s += desk(38, 82, '#e07b4a') + lines(38, 82) + desk(135, 82, '#3fa287') + chart(135, 82) + desk(232, 82, '#6f9bff') + lines(232, 82);
+    s += desk(38, 82, '#e07b4a') + lines(38, 82) + desk(135, 82, '#3fa287') + chart(135, 82) + desk(232, 82, '#b57fe8') + lines(232, 82);
     s += r(120, 194, 80, 16, '#6db7a8'); for (let x = 124; x < 196; x += 12) s += r(x, 200, 6, 4, '#c9ecd9');
     if (mode === 'shoot') s += r(208, 84, 3, 26, INK) + r(200, 108, 19, 3, INK) + r(196, 70, 26, 16, INK) + r(204, 73, 10, 10, '#7cc7ee') + r(216, 66, 6, 4, '#c4553f');
     return s;
   }
 
-  const spots = { claude: [51, 116], openai: [148, 116], gemini: [245, 116], muse: [32, 162], pickle: [90, 162], sara: [148, 162], bird: [206, 162], secretary: [264, 162] };
+  const spots = { claude: [51, 116], openai: [148, 116], muse: [245, 116], pickle: [44, 162], sara: [112, 162], bird: [184, 162], secretary: [252, 162] };
   function draw(svg, people, mode) {
     let s = `<g shape-rendering="crispEdges">${background(mode)}`;
     for (const p of people) {
