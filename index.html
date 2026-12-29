@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 보안: 이 사이트는 아래 다섯 곳(Claude·챗GPT·제미나이·뮤즈·날씨)하고만 통신할 수 있어요 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://api.meta.ai https://api.open-meteo.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ece5e3">
+  <title>사라 AI 비서실</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><span class="dot"></span>사라 AI 비서실</h1>
+    <button id="open-settings" class="btn" type="button">AI 연결 설정</button>
+  </header>
+
+  <main>
+    <section class="card members-card" aria-label="AI 멤버">
+      <div class="row-head"><h2>AI 멤버</h2><span class="muted">누르면 역할이 보여요</span></div>
+      <div id="members" class="members"></div>
+      <p id="member-info" class="member-info" hidden></p>
+    </section>
+
+    <section class="card office-card">
+      <h2 class="big">사라 데일리</h2>
+      <p id="weather" class="muted">부산 날씨를 불러오는 중…</p>
+      <div class="row-head"><div id="modes" class="modes" role="group" aria-label="사무실 분위기"></div><span id="mode-badge" class="badge"></span></div>
+      <div class="scene"><svg id="office" viewBox="0 0 320 214" role="img" aria-label="AI 멤버들이 일하는 사무실 그림"></svg></div>
+      <p id="mode-note" class="muted"></p>
+    </section>
+
+    <section class="card collab-card">
+      <h2 class="big">AI 협업실</h2>
+      <p class="muted">주제를 주면 각자 쓰고, 서로 검토하고, 하나로 합쳐요.</p>
+      <form id="collab">
+        <label for="kind">무엇을 만들까요?</label>
+        <select id="kind"></select>
+        <label for="topic">주제</label>
+        <input id="topic" maxlength="200" placeholder="예: 전포동 겨울 카페" required>
+        <label for="facts">알려줄 정보 (없으면 비워도 돼요)</label>
+        <textarea id="facts" rows="4" maxlength="4000" placeholder="메뉴, 가격, 위치, 영업시간, 협찬 여부"></textarea>
+        <fieldset><legend>함께할 AI</legend><div id="team" class="team"></div></fieldset>
+        <p class="warn">적은 내용은 함께할 AI 회사로 전송돼요. 연락처나 계약 내용은 적지 마세요.</p>
+        <div class="actions">
+          <button id="run" class="btn primary" type="submit">협업 시작</button>
+          <button id="stop" class="btn" type="button" hidden>멈추기</button>
+          <button id="demo" class="btn" type="button">연습으로 보기</button>
+        </div>
+        <p id="collab-note" class="muted" role="status"></p>
+      </form>
+      <div id="stages"></div>
+    </section>
+
+    <section class="card todo-card">
+      <div class="row-head"><h2>오늘 할 일</h2><span id="todo-count" class="muted"></span></div>
+      <form id="todo-form" class="inline">
+        <input id="todo-text" maxlength="100" aria-label="할 일" placeholder="할 일 적기" required>
+        <button class="btn primary" type="submit">추가</button>
+      </form>
+      <ul id="todos" class="plain"></ul>
+    </section>
+
+    <section class="card inbox-card">
+      <div class="row-head"><h2>대표실 결재함</h2><span id="inbox-count" class="muted"></span></div>
+      <div id="inbox"></div>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <h2 id="settings-title" class="big">AI 연결 설정</h2>
+      <p>각 회사에서 만든 <b>API 키</b>(AI 전용 비밀번호)를 사라님이 직접 넣어 주세요. 키가 없는 AI는 복사·붙여넣기로 함께할 수 있어요.</p>
+      <div id="providers"></div>
+      <label class="check"><input id="remember" type="checkbox"> 이 기기에 키 기억하기 (내 휴대폰, 내 맥북에서만)</label>
+      <p class="warn">키는 이 브라우저에만 저장되고 깃허브에는 올라가지 않아요. 키 사용료는 각 AI 회사에 따로 내요.</p>
+      <div class="actions">
+        <button class="btn primary" type="submit">저장</button>
+        <button id="close-settings" class="btn" type="button">닫기</button>
+        <button id="clear-keys" class="btn danger" type="button">키 모두 지우기</button>
+      </div>
+      <p id="settings-note" class="muted" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="scene.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
